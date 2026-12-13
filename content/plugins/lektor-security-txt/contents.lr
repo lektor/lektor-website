@@ -1,0 +1,13 @@
+_model: plugin
+---
+name: lektor-security-txt
+---
+summary: Generates /.well-known/security.txt (RFC 9116) when your site is built, so security researchers know how to reach you. By <a href="https://kokybiskasvetaine.lt/en/">kokybiskasvetaine.lt</a>.
+---
+categories: build
+---
+tags:
+
+security
+security.txt
+after-prune
