@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../../static/styles.css?h=fe3bf557">
+  <link rel="stylesheet" href="../../static/pygments.css">
+  <link rel="shortcut icon" href="../../static/favicon.png?h=fa09bedd">
+  <title> | Lektor Static Content Management System</title>
+</head>
+<body class="default">
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed"
+          data-toggle="collapse" data-target="#navbar"
+          aria-expanded="false" aria-controls="navbar">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="../../">Lektor</a>
+      </div>
+      <div id="navbar" class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+          
+            <li><a href="../../downloads/">Download</a></li>
+          
+            <li><a href="../../docs/">Documentation</a></li>
+          
+            <li><a href="../../showcase/">Showcase</a></li>
+          
+            <li class="active"><a href="../">Plugins</a></li>
+          
+            <li><a href="../../community/">Community</a></li>
+          
+            <li><a href="../../blog/">Blog</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="body-wrapper">
+    
+  
+  
+    <div class="page-banner page-banner-300" style="background-image: url(../header.jpg)"></div>
+  
+  
+    <div class="container">
+      
+  
+  
+    
+  
+
+  <!-- Place this tag in your head or just before your close body tag. -->
+  
+  <div class="plugin">
+    <div class="row">
+      <div class="col-sm-12">
+        <h1>Plugin &ndash; lektor-security-txt 1.0.0</h1>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-sm-1"></div>
+      <div class="col-sm-11">
+        <p>Generates /.well-known/security.txt (RFC 9116) when your site is built, so security researchers know how to reach you. By <a href="https://kokybiskasvetaine.lt/en/">kokybiskasvetaine.lt</a>.<p>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-sm-3 plugin-margin">
+        <h4>Project links</h4>
+        <ul class="tree-nav">
+          <li><a href="https://pypi.org/project/lektor-security-txt/" class="ext">Homepage</a></li>
+        </ul>
+
+        
+
+        <div class="separator">
+          <h4>Meta</h4>
+        </div>
+        <p><strong>Version:</strong> 1.0.0</p>
+        <p><strong>Author:</strong>
+          
+            Justas
+          
+        </p>
+
+
+        <div class="separator">
+          <h4>Tags</h4>
+        </div>
+        
+          
+            
+            <a href="../tag/after-prune/">after-prune</a>, 
+          
+            
+            <a href="../tag/security/">security</a>, 
+          
+            and 
+            <a href="../tag/security-txt/">security.txt</a>
+          
+        
+        <p>
+          View <a href="../tags/" class="ref">all tags</a>.
+        </p>
+      </div>
+
+      <div class="col-sm-9 doc-styling">
+        <h2>Project Description</h2>
+        
+          <h1 id="user-content-lektor-security-txt">lektor-security-txt<a href="#user-content-lektor-security-txt" rel="nofollow"></a></h1>
+<p>A <a href="https://www.getlektor.com/" rel="nofollow">Lektor</a> plugin that generates
+<code>/.well-known/security.txt</code> (<a href="https://www.rfc-editor.org/rfc/rfc9116" rel="nofollow">RFC 9116</a>)
+when your site is built, so security researchers know how to reach you.</p>
+<h2 id="user-content-installation">Installation<a href="#user-content-installation" rel="nofollow"></a></h2>
+<pre lang="sh">lektor<span class="w"> </span>plugins<span class="w"> </span>add<span class="w"> </span>lektor-security-txt
+</pre>
+<h2 id="user-content-configuration">Configuration<a href="#user-content-configuration" rel="nofollow"></a></h2>
+<p>Create <code>configs/security-txt.ini</code>:</p>
+<pre lang="ini"><span class="k">[security]</span>
+<span class="na">contact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">security@example.com, https://example.com/contact/</span>
+<span class="na">preferred_languages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">en, lt</span>
+<span class="na">canonical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">https://example.com/.well-known/security.txt</span>
+<span class="na">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">https://example.com/security-policy/</span>
+<span class="na">expires_days</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">180</span>
+</pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contact</code></td>
+<td>Required. E-mail addresses or <code>https://</code>, <code>mailto:</code>, <code>tel:</code> URIs, comma separated.</td>
+</tr>
+<tr>
+<td><code>encryption</code>, <code>acknowledgments</code>, <code>canonical</code>, <code>policy</code>, <code>hiring</code></td>
+<td>Optional URIs, comma separated.</td>
+</tr>
+<tr>
+<td><code>preferred_languages</code></td>
+<td>Optional language tags, e.g. <code>en, lt</code>.</td>
+</tr>
+<tr>
+<td><code>expires_days</code></td>
+<td>Lifetime of the file, 1-365 days (default 180).</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Expires</code> field is recalculated on every build, so rebuild and deploy the
+site before it runs out. Nothing is written when <code>contact</code> is empty or a value
+is invalid; the build output says why.</p>
+<h2 id="user-content-author">Author<a href="#user-content-author" rel="nofollow"></a></h2>
+<p>Made by Justas, <a href="https://kokybiskasvetaine.lt/en/" rel="nofollow">kokybiskasvetaine.lt</a>.</p>
+<h2 id="user-content-license">License<a href="#user-content-license" rel="nofollow"></a></h2>
+<p>MIT</p>
+ 
+        
+
+        
+          <div class="comment-box">
+            <h2>Comments</h2>
+            
+<div id="disqus_thread"></div>
+<script>
+  var disqus_config = function() { this.page.identifier = "/plugins/lektor-security-txt"; this.page.url = "https://www.getlektor.com/plugins/lektor-security-txt/"; };
+  (function() {
+    var d = document, s = d.createElement('script');
+    s.src = '//lektordocumentation.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
+</script>
+<noscript>
+  Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript"
+    rel="nofollow">comments powered by Disqus.</a>
+</noscript>
+
+          </div>
+        
+      </div>
+    </div>
+  </div>
+
+    </div>
+    
+
+  </div>
+
+  
+  <div class="bottomsummary">
+    <div class="container">
+    </div>
+  </div>
+  
+
+  
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-4 icon-bar">
+          <a href="https://github.com/lektor/lektor/" title="Lektor on GitHub"
+            ><i class="fa fa-github"></i></a>
+          <a href="https://github.com/lektor/lektor/issues/" title="Report Issues for Lektor"
+            ><i class="fa fa-bug"></i></a>
+          <a href="https://twitter.com/getlektor" title="Find Lektor on Twitter"
+            ><i class="fa fa-twitter"></i></a>
+          <a href="https://gitter.im/lektor/lektor" title="Chat on Gitter"
+            ><i class="fa fa-comment"></i></a>
+          <a href="https://github.com/lektor/lektor-website/tree/master/content/plugins/lektor-security-txt/contents.lr" title="View source for this page"><i class="fa fa-code"></i></a>
+        </div>
+        <div class="col-sm-8">
+          <a href="../../license/">License & Copyright</a> •
+          <a href="../../contact/">Contact</a> •
+          Made with <i class="fa fa-fw fa-heart" title="Heart"><span hidden>Heart</span></i> in Carinthia
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+
+  <script type=text/javascript src="../../static/app.js?h=05e5212b" charset="utf-8"></script>
+  <script>
+    ((window.gitter = {}).chat = {}).options = {
+      room: 'lektor/lektor',
+      activationElement: null
+    };
+    document.write('<button class="js-gitter-toggle-chat-button">Toggle Chat</button>');
+    var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+    if (dnt != "1" && dnt != "yes") {
+    window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
+      ga('create', 'UA-70822533-1', 'auto');
+      ga('set', 'anonymizeIp', true);
+      ga('send', 'pageview');
+    } else {
+      console.debug("Respecting Do-Not-Track, not running analytics.");
+    }
+  </script>
+  <script async src='https://www.google-analytics.com/analytics.js'></script>
+  <script async defer id="github-bjs" src="https://buttons.github.io/buttons.js"></script>
+  <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+  <script src="https://sidecar.gitter.im/dist/sidecar.v1.js" async defer></script>
+</body>
+</html>
