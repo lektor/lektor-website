@@ -1,0 +1,19 @@
+_model: plugin
+---
+name: lektor-pagefind
+---
+summary: Adds <a href="https://pagefind.app/">Pagefind</a> static search to your site. It indexes the built site after every build and adds template helpers for the search UI.
+---
+categories: build
+---
+tags:
+
+search
+Pagefind
+setup-env
+server-spawn
+server-stop
+after-build-all
+before-prune
+after-prune
+Jinja globals
