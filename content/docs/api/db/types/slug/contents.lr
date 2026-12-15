@@ -1,0 +1,37 @@
+title: slug
+---
+summary: A type for URL slugs.
+---
+type: type
+---
+body:
+
+The `slug` type works like the [string :ref](../string/) type but the
+value is cleaned up into a URL friendly slug.  When the value is read,
+Lektor slugifies it: it gets lowercased, non-ASCII characters are
+transliterated and spaces and other special characters are replaced by
+dashes.  Forward slashes and a file extension at the end are kept.
+
+In the admin UI the field is shown as a single line input and spaces are
+replaced by dashes while typing.
+
+| Value                     | Slug
+| ------------------------- | ------------------------
+| `Hello World`             | `hello-world`
+| `Über uns`                | `uber-uns`
+| `Foo Bar/My Page`         | `foo-bar/my-page`
+| `2016 Annual Report.pdf`  | `2016-annual-report.pdf`
+
+## Field Usage
+
+```ini
+[fields.short_name]
+label = Short name
+type = slug
+```
+
+## Template Usage
+
+```html+jinja
+<a href="{{ ('/projects/' ~ this.short_name ~ '/')|url }}">{{ this.title }}</a>
+```

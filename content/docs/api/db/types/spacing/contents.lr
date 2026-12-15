@@ -1,0 +1,17 @@
+title: spacing
+---
+summary: A layout element that adds space in the admin UI.
+---
+type: type
+---
+body:
+
+The `spacing` type does not store any data.  It adds some vertical space
+between fields in the admin UI.
+
+## Field Usage
+
+```ini
+[fields.gap]
+type = spacing
+```
