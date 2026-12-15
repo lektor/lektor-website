@@ -16,7 +16,8 @@ Although `lektor` would work without Imagemagick or FFmpeg, you would be missing
 significant parts of its capabilities. Therefore, you need to make sure you have the 
 following software installed on your computer:
 
-* Python 3.6+ is required. If you got an older version, look at the
+* Python 3.8 or newer is required (3.10 or newer for the 3.4
+  pre-releases). If you got an older version, look at the
   [Python 3 Installation & Setup Guide :ext](https://realpython.com/installing-python/).
   * On Ubuntu you basically don't need anything new.
   * On macOS you're done as well.
@@ -59,7 +60,7 @@ python -m pip install --user pipx
 python -m pipx ensurepath
 ```
 
-For more information on `pipx` installation see the [documentation for pipx :ext](https://pypa.github.io/pipx/installation/)
+For more information on `pipx` installation see the [documentation for pipx :ext](https://pipx.pypa.io/stable/how-to/install-pipx.html)
 
 ### Finally Install Lektor
 
