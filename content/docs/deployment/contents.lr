@@ -108,7 +108,7 @@ The following targets are supported for the `target` field natively:
 
 If you want to manually deploy something through the favorite tool of yours
 you can do that easily as well.  For instance if you want to deploy to S3
-with [s3cmd](http://s3tools.org/s3cmd-sync) you could do this:
+with [s3cmd](https://s3tools.org/s3cmd-sync) you could do this:
 
 ```
 $ lektor build && s3cmd sync "$(lektor project-info --output-path)"/* "s3://my-bucket/some/path"

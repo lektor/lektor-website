@@ -9,5 +9,5 @@ description:
 My former website was hand-written HTML files, and quickly proved to be
 impossible to maintain. Using Lektor, I rebuilt it using
 [Bootstrap 4](https://v4-alpha.getbootstrap.com/) and
-[Font Awesome](http://fontawesome.io/) for a simple, maintainable
+[Font Awesome](https://fontawesome.io/) for a simple, maintainable
 personal website.

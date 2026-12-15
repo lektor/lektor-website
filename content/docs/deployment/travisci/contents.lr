@@ -79,7 +79,7 @@ To solve this problem we recommend two things:
    something goes wrong.  Note that you only need the `repo` scope for this
    to work.  This also works if you have 2FA activated on an account.
 2. [Create a deployment (machine) user
-   :ext](https://developer.github.com/guides/managing-deploy-keys/#machine-users).
+   :ext](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#machine-users).
    This allows you to use a user that is exclusively used for just the
    purpose of updating the website.
 
