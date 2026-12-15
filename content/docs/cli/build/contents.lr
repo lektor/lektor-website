@@ -38,8 +38,13 @@ used by external scripts to only deploy on successful build for instance.
 - `--source-info-only`: Instead of building only updates the source infos.
   The source info is used by the web admin panel to quickly find
   information about the source files (for instance jump to files).
-- `-f, --build-flag TEXT`: Defines an arbitrary build flag.  These can be
-  used by plugins to customize the build process.  More information can be
-  found in the documentation of affected plugins.
-- `--profile`: Enable build profiler.
+- `--buildstate-path PATH`: Path to a directory that Lektor will use for
+  coordinating the state of the build.  Defaults to a directory named
+  `.lektor` inside the output path.
+- `-f, --extra-flag TEXT`: Defines an arbitrary flag.  These can be used by
+  plugins to customize the build and deploy process.  More information can be
+  found in the documentation of affected plugins.  This used to be called
+  `--build-flag`, which is deprecated in 3.3 and was removed in 3.4.
+- `--profile`: Enable build profiler.  Only available up to Lektor 3.3,
+  it was removed in 3.4.
 - `--help`: print this help page.

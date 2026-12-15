@@ -22,4 +22,5 @@ to the default output folder).
 - `--project-file`: Print the path to the project file.
 - `--tree`: Print the path to the tree.
 - `--output-path`: Print the path to the default output path.
+- `--package-cache`: Print the path to the package cache (new in 3.4).
 - `--help`: print this help page.
