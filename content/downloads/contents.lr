@@ -32,9 +32,9 @@ Let's first install `pipx`.
 
 __Ubuntu__
 ```
-sudo apt install python3-pip python3-venv
-python3 -m pip install --user pipx
-python3 -m pipx ensurepath
+sudo apt update
+sudo apt install pipx
+pipx ensurepath
 ```
 
 __macOS__
@@ -49,7 +49,7 @@ python -m pip install --user pipx
 python -m pipx ensurepath
 ```
 
-For more information on `pipx` installation go to [pypa.github.io/pipx/installation/](https://pypa.github.io/pipx/installation/)
+For more information on `pipx` installation go to [pipx.pypa.io/stable/how-to/install-pipx.html](https://pipx.pypa.io/stable/how-to/install-pipx.html)
 
 ### Let's install Lektor now
 
