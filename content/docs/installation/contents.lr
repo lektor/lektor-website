@@ -25,7 +25,7 @@ following software installed on your computer:
   * On macOS `brew install imagemagick` can get you this.
   * On Ubuntu `sudo apt install imagemagick` will solve it.
   * On Windows do `choco install imagemagick`, which requires [chocolatey :ext](https://chocolatey.org/),
-    or [download from here :ext](http://www.imagemagick.org)).
+    or [download from here :ext](https://www.imagemagick.org)).
 * FFmpeg (mostly for video thumbnailing).
   * On Ubuntu you get it through `sudo apt install ffmpeg.`
   * On macOS `brew install ffmpeg` will do the trick.
