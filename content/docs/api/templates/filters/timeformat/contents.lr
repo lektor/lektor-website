@@ -1,0 +1,43 @@
+title: timeformat
+---
+type: filter
+---
+signature: time, format='medium', locale=None
+---
+summary: Formats the time of a datetime into a string
+---
+body:
+
+This filter works like [datetimeformat
+:ref](../datetimeformat/) but only formats the time portion of a value.
+It is mostly useful together with the [datetime
+:ref](../../../../api/db/types/datetime/) type.  It will automatically
+format based on the language used by the current context which is based on
+the locale of the current alt.
+
+A different language can be provided with the `locale` parameter.
+
+The following formats are locale specific:
+
+| Format   | How it Looks
+| -------- | ----------------
+| `full`   | 7:08:35 AM Coordinated Universal Time
+| `long`   | 7:08:35 AM UTC
+| `medium` | 7:08:35 AM
+| `short`  | 7:08 AM
+
+In addition to that format codes from the CLDR project can be used.  For
+more information see [CLDR Date/Time Symbols
+:ext](https://cldr.unicode.org/translation/date-time).
+
+## Examples
+
+```html+jinja
+<p>Published at {{ this.pub_date|timeformat('short') }}
+```
+
+Or with a custom CLDR format string:
+
+```html+jinja
+<p>Published at {{ this.pub_date|timeformat('HH:mm') }}
+```

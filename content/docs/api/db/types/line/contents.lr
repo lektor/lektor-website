@@ -1,0 +1,17 @@
+title: line
+---
+summary: A layout element that draws a line in the admin UI.
+---
+type: type
+---
+body:
+
+The `line` type does not store any data.  It draws a horizontal line in the
+admin UI and can be used to visually separate groups of fields.
+
+## Field Usage
+
+```ini
+[fields.separator]
+type = line
+```

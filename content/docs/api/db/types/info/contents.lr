@@ -1,0 +1,20 @@
+title: info
+---
+summary: A layout element that shows a note in the admin UI.
+---
+type: type
+---
+body:
+
+The `info` type does not store any data.  It shows a short note in the admin
+UI, made up of the field's `label` (in bold, if set) and its `description`.
+This is handy to explain to editors what the next fields are for.
+
+## Field Usage
+
+```ini
+[fields.seo_info]
+type = info
+label = Note
+description = These fields are only used for search engines.
+```

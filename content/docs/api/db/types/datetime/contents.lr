@@ -21,8 +21,9 @@ You can use `Z` field with below informations.
 * Timedelta such as `+0900`, `-0930`
 
 You can also use [datetimeformat
-:ref](../../../../api/templates/filters/datetimeformat/)
-filter with this type.
+:ref](../../../../api/templates/filters/datetimeformat/) and
+[timeformat :ref](../../../../api/templates/filters/timeformat/)
+filters with this type.
 
 ## Valid Examples
 

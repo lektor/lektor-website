@@ -1,0 +1,20 @@
+title: heading
+---
+summary: A layout element that shows a heading in the admin UI.
+---
+type: type
+---
+body:
+
+The `heading` type does not store any data.  It only changes how the form
+looks in the admin UI, where it shows a heading to group the fields that come
+after it.  The text of the heading is set with the `heading` option, which
+can be translated like labels (for instance `heading[de]`).
+
+## Field Usage
+
+```ini
+[fields.seo_heading]
+type = heading
+heading = SEO Settings
+```
