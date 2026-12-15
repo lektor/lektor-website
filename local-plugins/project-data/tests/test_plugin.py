@@ -41,6 +41,11 @@ def test_package_data(plugin):
     assert data["home_page"] == "https://github.com/lektor/lektor-webpack-support"
 
 
+def test_package_data_homepage_from_project_urls(plugin):
+    data = plugin.package_data("lektor-pagefind")
+    assert data["home_page"] == "https://github.com/F0liveira/lektor-pagefind"
+
+
 def test_package_data_retries_on_connect_error(plugin):
     with fake_connection_failure():
         data = plugin.package_data("lektor-webpack-support")

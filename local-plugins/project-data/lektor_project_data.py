@@ -116,6 +116,14 @@ class ProjectDataPlugin(Plugin):
             data['description'], data['description_content_type']
         )
         if not data.get('home_page'):
+            # Packages built from pyproject.toml only have project_urls,
+            # so look for a Homepage there before falling back to PyPI.
+            urls = {
+                key.lower().replace('-', '').replace('_', ''): url
+                for key, url in (data.get('project_urls') or {}).items()
+            }
+            data['home_page'] = urls.get('homepage', '')
+        if not data.get('home_page'):
             data['home_page'] = f'https://pypi.org/project/{name}/'
         else:
             data['home_page'] = normalize_url(data['home_page'])
