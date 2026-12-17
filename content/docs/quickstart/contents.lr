@@ -52,6 +52,10 @@ $ lektor server
 This will automatically start the server and you can navigate to
 [localhost:5000](http://localhost:5000/) to open the project.
 
+If another service is using port 5000 (for example, AirPlay Receiver on
+macOS), start Lektor on a different port with `lektor server --port 5525`.
+Then open [localhost:5525](http://localhost:5525/) instead.
+
 You can keep the server running, it will automatically rebuild your files as
 they change.
 
