@@ -161,7 +161,9 @@ $ lektor server
 </code></pre>
 <p>This will automatically start the server and you can navigate to
 <a href="http://localhost:5000/">localhost:5000</a> to open the project.</p>
-<p>You can keep the server running, it will automatically rebuild your files as
+<div class="admonition admonition-tip"><p>If another service is using port 5000 (for example, AirPlay Receiver on
+macOS), start Lektor on a different port with <code>lektor server --port 5525</code>.
+Then open <a href="http://localhost:5525/">localhost:5525</a> instead.</p></div><p>You can keep the server running, it will automatically rebuild your files as
 they change.</p>
 <h2 id="accessing-the-admin">Accessing the Admin</h2><p>While the development server is running you can use the built-in admin
 interface.  It can be accessed by clicking on the pencil symbol on a page
