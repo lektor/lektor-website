@@ -67,6 +67,9 @@ or by manually navigating to `/admin/`.
 
 <img src="admin.png" class="screenshot" alt="screenshot of the admin">
 
+See [Using the Admin :ref](../admin/) for keyboard shortcuts to find, edit
+and preview pages.
+
 ## Building
 
 When you want to build the website for distribution you can make Lektor build

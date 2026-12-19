@@ -1,0 +1,26 @@
+title: Using the Admin
+---
+summary: Find a page, edit its fields and preview your changes with keyboard shortcuts.
+---
+sort_key: 65
+---
+body:
+
+Start the development server as described in the [Quickstart :ref](../quickstart/)
+and open `/admin/` on that server.  To edit a page without working directly
+with its [content file :ref](../content/), try the following steps.
+
+## Find, Edit and Preview a Page
+
+1. Press **Ctrl+G** to open the search dialog.  Type part of the page title
+   and select the page from the results.  Press **Esc** to dismiss the dialog
+   without selecting a page.
+2. From the preview, press **Ctrl+E** to edit the page.  The page's
+   [model :ref](../models/) determines which fields you can edit.
+3. Press **Ctrl+S** to save your changes and preview the page.  If you have
+   no unsaved changes, this shortcut just opens the preview.
+
+On macOS, use **Command** instead of **Ctrl** for these shortcuts.
+
+Saving updates your local project.  See [Deployment :ref](../deployment/)
+for how to publish the changes to your live site.
