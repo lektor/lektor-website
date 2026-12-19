@@ -65,8 +65,10 @@ The following options are used for all types:
   rendered as an input field.  This string is shown as an UI label on the 
 right side of the input field to give it more context.  For instance, it can
   be used to clarify units of a field (pixel, percent etc.).
-- `width`: defines the width of the input in the admin as a fraction.  For
-  instance `1/4` sets it to a quarter of the width, `1/2` to a half etc.
+- `width`: sets the input width on the admin's 12-column grid. For example,
+  `1/6` spans two columns, `1/2` spans six, and `1/1` spans the full row.
+  Fractions that fall between columns round down: `49/100` spans five
+  columns. The minimum is two columns and the maximum is twelve.
 - `size` can be set to `normal`, `small` or `large` to affect the size a
   field is rendered in the admin UI.
 - `type`: defines the type of the field.  Depending on the type more options
