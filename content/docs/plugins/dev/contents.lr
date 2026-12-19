@@ -23,7 +23,8 @@ $ lektor server
 ```
 
 With that in place, Lektor will automatically restart the development server
-when the plugin is changing.
+when the plugin is changing.  See [Development Mode](../../guides/development/)
+for PowerShell instructions and tips on debugging templates.
 
 ## Creating A Package
 

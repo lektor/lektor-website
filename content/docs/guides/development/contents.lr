@@ -1,0 +1,49 @@
+title: Development Mode
+---
+summary: Reload Python code and inspect template variables with LEKTOR_DEV.
+---
+body:
+
+The [development server](../../cli/server/) already rebuilds your site when
+you edit content or templates.  If you're working on a plugin and want the
+server to restart when its Python code changes, set `LEKTOR_DEV` to `1`
+before starting the server.
+
+In a POSIX shell, you can set it for just one command:
+
+```
+$ LEKTOR_DEV=1 lektor server
+```
+
+In PowerShell, set it for the current session:
+
+```
+PS> $env:LEKTOR_DEV = '1'
+PS> lektor server
+```
+
+After stopping the server, run `Remove-Item Env:LEKTOR_DEV` in PowerShell
+to return to the default behavior.
+
+## Inspect a template
+
+Development mode enables Jinja's debug extension.  To see the variables,
+filters and tests available at a particular point in a template, insert:
+
+```jinja
+{% debug %}
+```
+
+Reload the page in your browser to see the output.  Remove the tag before
+building or publishing the site.  The output can include private data, and
+a normal build does not enable the debug extension.
+
+## Debug the server
+
+With `LEKTOR_DEV=1`, the server runs the admin application in debug mode
+and logs HTTP requests in your terminal.  For example, if a browser request
+fails, check the requested path and status code there.
+
+For a walkthrough of setting up a local plugin, see
+[Plugin Development](../../plugins/dev/).  To explore a project from an
+interactive Python prompt, use [lektor dev shell :ref](../../cli/dev/shell/).
