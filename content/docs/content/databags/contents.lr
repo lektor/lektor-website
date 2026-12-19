@@ -22,7 +22,19 @@ be the `main-nav.ini` data file for a basic navigation:
 /blog = Blog
 ```
 
-And the template could access it like this:
+Alternatively, save the same navigation as `databags/main-nav.json`.
+The file name provides the bag name, so the paths go directly in the
+top-level object:
+
+```json
+{
+  "/downloads": "Download",
+  "/docs": "Documentation",
+  "/blog": "Blog"
+}
+```
+
+The same template works with either format:
 
 ```html+jinja
 <ul class="nav">
@@ -57,7 +69,18 @@ download = Herunterladen
 download = Скачать
 ```
 
-And in a template it could be used like this:
+In `databags/buttons.json`, each INI section becomes a nested object:
+
+```json
+{
+  "en": {"download": "Download"},
+  "de": {"download": "Herunterladen"},
+  "ru": {"download": "Скачать"}
+}
+```
+
+With either file, the following template displays `Herunterladen` when
+`this.alt` is `de`:
 
 ```html+jinja
 <h2>{{ bag('buttons', this.alt, 'download') }}</h2>
