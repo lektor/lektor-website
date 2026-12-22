@@ -13,5 +13,35 @@ body:
 ! Future versions of Lektor may change its Markdown parser away from [Mistune](https://github.com/lepture/mistune), and the various markdown related event hooks may be completely removed or work differently if that happens.
 
 This event is emitted right after markdown renderer is made, but before it is used to render markdown. This is where lexer configuration can be set.
+
+## Example
+
+With Lektor's Mistune 2 renderer, add a parser plugin to
+`config.parser_options`. The following Lektor plugin makes `:lektor-demo:`
+render as the inline code `example`. It reuses Mistune's code-span
+renderer, so no custom renderer is needed.
+
+```python
+from lektor.pluginsystem import Plugin
+
+
+def add_example_syntax(md):
+    def parse_example(inline, match, state):
+        return "codespan", "example"
+
+    md.inline.register_rule("lektor_demo", r":lektor-demo:", parse_example)
+    md.inline.rules.append("lektor_demo")
+
+
+class ExamplePlugin(Plugin):
+    def on_markdown_lexer_config(self, config, renderer, **extra):
+        if hasattr(config, "parser_options"):
+            plugins = config.parser_options.get("plugins", ())
+            config.parser_options["plugins"] = [*plugins, add_example_syntax]
+```
+
+The guard leaves the syntax unchanged on Mistune 0.x, which uses a different
+lexer API and does not expose `parser_options`.
+
 ---
 version_added: 3.1
