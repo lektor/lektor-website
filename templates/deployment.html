@@ -1,0 +1,13 @@
+{% extends "doc-page.html" %}
+
+{% block doc_body %}
+  {{ super() }}
+  {% set category = site.get('/plugin-categories/deploy') %}
+  <h2 id="deployment-plugins">Deployment plugins</h2>
+  <ul>
+    {% for plugin in category.children.order_by('name') %}
+      <li><a href="{{ plugin|url }}">{{ plugin.name }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ category|url }}">Browse deployment plugin details.</a></p>
+{% endblock %}

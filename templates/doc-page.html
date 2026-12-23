@@ -51,7 +51,7 @@
       {% endif %}
       </ul>
 
-      {{ this.body }}
+      {% block doc_body %}{{ this.body }}{% endblock %}
       {% if this.parent._slug == 'events' %}
         {% if this._slug in site.query('/plugins').distinct('tags') %}
           <br>
