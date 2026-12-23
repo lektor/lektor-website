@@ -1,0 +1,15 @@
+_model: plugin
+---
+name: lektor-paymos
+---
+categories: templates
+---
+tags:
+
+payments
+crypto
+checkout
+webhooks
+setup-env
+---
+summary: Embed <a href="https://paymos.io/docs/overview">Paymos</a> custodial crypto payment buttons and hosted checkout links in Lektor static sites.
