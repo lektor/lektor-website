@@ -6,7 +6,7 @@ summary: Explains how to install Lektor themes.
 ---
 body:
 
-For installing a theme you just need to copy it to the `themes/` folder. Create the `themes/` folder if it does not already exist.
+To install a theme, copy it to the `themes/` folder. Create the `themes/` folder if it does not already exist.
 
 ```
 project
@@ -31,6 +31,13 @@ For example, for installing `lektor-theme-nix`:
 cd themes
 git clone https://github.com/rlaverde/lektor-theme-nix.git
 ```
+
+Installing a theme makes its templates and models available to your project,
+but does not automatically adapt your project to use them. Project templates
+and models take precedence over theme files at the same relative path. Check
+the theme's documentation to see which files it provides and how to use them.
+You may need to adapt your project or, after backing up your changes, move
+aside local files that conflict with the theme.
 
 If you download several themes, setting `themes` variable will allow you to only load
 a particular theme.
