@@ -73,6 +73,36 @@ targeted, different files will be used.  This table visualizes this:
 |             |                | ✓              | en     | contents+en.lr
 |             |                | ✓              | fr     | *missing*
 
+## Controlling Field Editing
+
+Use the `alts_enabled` option on a field in a [data model
+:ref](../../models/) to decide where that field can be edited in the admin.
+For example, you may want to enter a catalog ID only once in the source
+content, but allow a translation note only in alternatives:
+
+```ini
+[fields.catalog_id]
+label = Catalog ID
+type = string
+alts_enabled = false
+
+[fields.translation_note]
+label = Translation Note
+type = string
+alts_enabled = true
+```
+
+- `false`: The field is editable in the source content (`contents.lr`) only.
+- `true`: The field is editable in the alternative content files only.
+- If the option is omitted, the field is editable in both.
+
+The language marked `primary = yes` is still an alternative when editing its
+own content file, such as `contents+en.lr`, rather than `contents.lr`.
+
+This option only controls editing in the admin. It does not change how
+Lektor loads data. For example, a `catalog_id` explicitly set in
+`contents+fr.lr` still overrides the source value in the French alternative.
+
 ## Alternatives and Paths
 
 Alternatives have a special behavior with regards to paths.  The alternative
