@@ -1,5 +1,7 @@
 title: Deployment
 ---
+_template: deployment.html
+---
 sort_key: 110
 ---
 summary: All there is to know about deploying and publishing changes.
@@ -102,7 +104,7 @@ The following targets are supported for the `target` field natively:
 * [FTP](ftp/)
 * [GitHub Pages](ghpages/)
 
-**In addition**, there are [third-party plugins :ref](../../plugins/categories/deploy/) available for additional deploy targets.
+[Deployment plugins](#deployment-plugins) support additional targets.
 
 ## Manual Deployments
 
