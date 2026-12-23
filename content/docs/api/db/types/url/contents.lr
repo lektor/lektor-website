@@ -34,8 +34,22 @@ label = Website
 type = url
 ```
 
+For example, to link to the homepage, set the field to `/` in the page's
+`contents.lr`:
+
+```
+website: /
+```
+
 ## Template Usage
 
+Pass the field's URL string to the [url filter :ref](../../../templates/filters/url/):
+
 ```html+jinja
-<a href="{{ this.url }}">{{ this.url.host }}</a>
+{% if this.website and this.website.url %}
+  <a href="{{ this.website.url|url }}">Website</a>
+{% endif %}
 ```
+
+With Lektor's default relative URLs, a page at `/about/` links to the homepage
+with `../`. The link also works when the site is hosted in a subdirectory.
