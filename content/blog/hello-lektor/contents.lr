@@ -21,7 +21,7 @@ height: 500
 text:
 
 About [25% of the Internet uses
-Wordpress](http://w3techs.com/technologies/details/cm-wordpress/all/all) and
+Wordpress](https://w3techs.com/technologies/details/cm-wordpress/all/all) and
 it's estimated that about 50% of Wordpress installations out there are
 vulnerable to security problems because they have not been updated.  This is a
 very high number.
@@ -43,7 +43,7 @@ There the hacker's favorite projects like
 [Pelican](https://github.com/getpelican/pelican) or
 [Jekyll](https://jekyllrb.com/) which support generating websites out of static
 files that are tracked through version control and there are CMS systems like
-[Statamic](http://statamic.com/) which store all of its data in flat files
+[Statamic](https://statamic.com/) which store all of its data in flat files
 — but as mentioned — needs PHP.
 
 None of those were what I was looking for.  Static file generators like Jekyll
