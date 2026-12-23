@@ -1,0 +1,34 @@
+title: config
+---
+summary: Read project settings from a template.
+---
+type: class
+---
+template_var: config
+---
+body:
+
+`config` gives a template access to the site's [project file :ref](../../../../project/file/).
+For example, with this configuration:
+
+```ini
+[project]
+name = Field Notes
+url = https://example.org/notes/
+locale = de_DE
+```
+
+| Expression | Value in this project |
+| ---------- | --------------------- |
+| `config['PROJECT']['name']` | `Field Notes`, the project name |
+| `config.site_locale` | `de_DE`, the project locale (defaults to `en_US`) |
+| `config.base_url` | `https://example.org/notes/`, the external base URL |
+| `config.base_path` | `/notes/`, the path under which the site is hosted |
+
+If no project URL is set, `config.base_url` is `None` and `config.base_path` is `/`.
+To link to a record, use the [url filter :ref](../../filters/url/) rather than
+appending a path to `config.base_url` yourself:
+
+```html+jinja
+<a href="{{ '/'|url }}">{{ config['PROJECT']['name'] }}</a>
+```

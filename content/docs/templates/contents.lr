@@ -38,7 +38,7 @@ evaluated in but the following are always available:
 | `this`	 | The current [Record :ref](../api/db/record/) that is being rendered.
 | `site`	 | The database [Pad :ref](../api/db/pad/) that can be used to query the site.
 | `alt`          | A string that identifies the [Alternative :ref](../content/alts/) of the page.
-| `config`       | Gives access to the Lektor project configuration.
+| `config`       | Gives access to the [project configuration :ref](../api/templates/globals/config/).
 
 ## The First Template
 
