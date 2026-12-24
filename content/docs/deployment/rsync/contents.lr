@@ -22,16 +22,24 @@ target = rsync://deploy@example.com/var/www/example.com
 
 ## Credentials
 
-The `rsync` deploy method supports both username and password parameter
-though it's recommended to use `.ssh/config` and an SSH agent to secure
-the deployment.  The `--password` parameter is not supported!  Instead you
-need to use `--key-file` (`LEKTOR_DEPLOY_KEY_FILE`) or `--key`
-(`LEKTOR_DEPLOY_KEY`).  The `--key-file` is the path to an OpenSSH private
-key.
+The `rsync` deploy method uses SSH for authentication. It is recommended
+to use your usual `.ssh/config` and an SSH agent to secure the deployment.
+You can override the username with `--username`, but the `--password`
+parameter is not supported. To supply a private key when
+running `lektor deploy`, use one of these options:
 
-If you are using `--key` you can directly copy paste the contents of a key
-into a string.  This is useful if you want to use it as an environment
-variable.  The format for the string is `KEY_TYPE:BASE64` where `KEY_TYPE`
+* `--key-file` takes the path to an OpenSSH private key file.
+  Alternatively, set the `LEKTOR_DEPLOY_KEY_FILE` environment variable to
+  that path.
+* `--key` takes a private key in the format described below.
+  Alternatively, set the `LEKTOR_DEPLOY_KEY` environment variable to
+  that string.
+
+Lektor reads these environment variables automatically. If both a key
+file and a key string are supplied, the key file takes precedence.
+
+Use the compact key string format with `--key` or `LEKTOR_DEPLOY_KEY`.
+The format for the string is `KEY_TYPE:BASE64` where `KEY_TYPE`
 is the type of the key (`RSA`, `EC`, etc.) and `BASE64` is the base64 encoded
 private key without newlines or whitespace.  To find out which type your
 key is look at the first line of the key marker.  For instance `BEGIN EC
