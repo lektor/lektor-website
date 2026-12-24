@@ -8,10 +8,14 @@ summary: Auto-discovers a project from a folder or the current working directory
 ---
 body:
 
-This is the way Lektor by defaults discovers project files.  It will start
-out with the current path (of a given base path) and search upwards until it
-finds a folder with a single project file in and then loads this.  If none
-of that leads to a file then `None` is returned.
+This method starts at the given `base` path, or the current working
+directory if `base` is omitted, and searches upwards for a project.
+It returns `None` if no project is found.
+
+It does not read `LEKTOR_PROJECT` or use the command-line `--project`
+option.  Those are handled by Lektor's [Command Line :ref](../../../cli/).
+If you are writing a plugin, use `self.env.project` to access the project
+that the CLI has already selected, rather than discovering it again.
 
 ## Example
 

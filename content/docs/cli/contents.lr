@@ -20,10 +20,12 @@ All the commands documented here show up as subcommands to the global
 There are some general options that can be set on the `lektor` command
 to change the behavior.
 
-* `--project PATH`: explicitly provide the path to the project to work on.
-  If this is not provided then the project is searched upwards from the
-  current working directory until a folder is found with a single
-  `.lektorproject` file in it.
+* `--project PATH`: explicitly provide the path to a project directory or
+  project file.  Lektor uses that path directly; it does not
+  search the parent directories.  If neither this option nor
+  `LEKTOR_PROJECT` is set, Lektor uses [Project.discover()
+  :ref](../api/project/discover/) to search upwards from the current working
+  directory for a project.
 * `--language LANG`: admin interface language, defaults to `en`. Available
   options are: `ca`, `de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `nl`, `pl`,
   `pt`, `ru`, `zh`.
@@ -36,10 +38,11 @@ to change the behavior.
 There are a few environment variables which control how Lektor executes:
 
 `LEKTOR_PROJECT`
-> This can be used alternatively to `--project` to set the path to a
-> project that Lektor should be using.  If neither this variable nor
-> `--project` is set, Lektor will look for a project upwards from the current
-> working directory.
+> This can be used alternatively to `--project` to set the path to the
+> project that Lektor should be using.  Like `--project`, it uses the supplied
+> path directly without looking in its parent directories.  If both are set,
+> `--project` takes precedence.  If neither is set, Lektor discovers
+> the project from the current working directory as described above.
 
 `LEKTOR_OUTPUT_PATH`
 > Overrides the default output path with a different path.  By default the
