@@ -2,6 +2,7 @@
 import re
 from email.policy import EmailPolicy
 from functools import cached_property
+from urllib.parse import urlsplit
 
 import readme_renderer.markdown
 import readme_renderer.rst
@@ -37,6 +38,24 @@ def normalize_url(url):
     if m:
         return "https://github.com/{owner}/{project}".format(**m.groupdict())
     return url
+
+
+def extra_project_links(project_urls, home_page):
+    """Yield distinct web links from optional PyPI project metadata."""
+    seen = {home_page.rstrip('/')}
+    for label, url in sorted((project_urls or {}).items()):
+        if not isinstance(url, str):
+            continue
+        try:
+            parts = urlsplit(url)
+            if parts.scheme not in ('http', 'https') or not parts.hostname:
+                continue
+        except ValueError:
+            continue
+        key = normalize_url(url).rstrip('/')
+        if key not in seen:
+            yield label, url
+            seen.add(key)
 
 
 def parse_header(ct: str) -> tuple[str, dict[str, str]]:
@@ -116,9 +135,14 @@ class ProjectDataPlugin(Plugin):
             data['description'], data['description_content_type']
         )
         if not data.get('home_page'):
+            data['home_page_label'] = 'PyPI'
             data['home_page'] = f'https://pypi.org/project/{name}/'
         else:
+            data['home_page_label'] = 'Homepage'
             data['home_page'] = normalize_url(data['home_page'])
+        data['project_links'] = list(extra_project_links(
+            data.get('project_urls'), data['home_page']
+        ))
         return data
 
     def github_data(self, owner, repo):

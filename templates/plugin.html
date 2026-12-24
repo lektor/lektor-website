@@ -30,7 +30,10 @@
       <div class="col-sm-3 plugin-margin">
         <h4>Project links</h4>
         <ul class="tree-nav">
-          <li><a href="{{ pd.home_page }}" class="ext">Homepage</a></li>
+          <li><a href="{{ pd.home_page }}" class="ext">{{ pd.home_page_label }}</a></li>
+          {% for label, url in pd.project_links %}
+            <li><a href="{{ url }}" class="ext">{{ label }}</a></li>
+          {% endfor %}
         </ul>
 
         {% if 'github' in pd.home_page %}
