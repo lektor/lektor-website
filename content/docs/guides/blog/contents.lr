@@ -161,3 +161,36 @@ What this does is that it will prepend the year (`YYYY`) and month (`M`) to
 the ID of the page if the publication date is configured.  Otherwise it will
 just use the ID of the page.  With this change our blog post will move from
 for instance `blog/hello/` to `blog/2015/12/hello/`.
+
+## Publishing an Atom feed
+
+Readers can subscribe to your blog with the official [Atom plugin
+:ref](/plugins/lektor-atom/). From the project directory, run:
+
+```sh
+lektor plugins add lektor-atom
+```
+
+Set `url` under `[project]` in your `.lektorproject` file to the public
+URL of your site so the feed can link back to your posts. Then create
+`configs/atom.ini`:
+
+```ini
+[posts]
+name = My Blog
+source_path = /blog
+```
+
+The plugin reads the children of `/blog`. Its default title, date, author
+and body fields match the `blog-post` model above. After building the site,
+look for `blog/feed.xml` in the output directory and check that a dated
+post appears with a link to its page.
+
+To let feed readers discover the feed, add this to the `<head>` of
+`templates/layout.html`. The part after `@atom/` is the section name from
+`atom.ini`; the `url` filter resolves the feed link from each page.
+
+```html+jinja
+<link rel="alternate" type="application/atom+xml" title="My Blog"
+      href="{{ '/blog@atom/posts'|url }}">
+```
