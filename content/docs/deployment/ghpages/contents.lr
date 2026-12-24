@@ -27,6 +27,13 @@ target = ghpages://your-user/your-repository
 
 ## Credentials
 
+For SSH targets (`ghpages` or `ghpages+ssh`), `lektor deploy` can read
+the path to a private key file from the `LEKTOR_DEPLOY_KEY_FILE`
+environment variable, or a key string from `LEKTOR_DEPLOY_KEY`. These
+are alternatives to the `--key-file` and `--key` options, respectively.
+See the [rsync credentials :ref](../rsync/#credentials) for the key string
+format. These SSH key options are not used for HTTPS targets.
+
 This deployment method has two implementations: `ghpages` (also known as
 `ghpages+ssh`) which uses SSH and `ghpages+https` which uses HTTPS.  They
 use different methods for credentials.  For the SSH transport the same
