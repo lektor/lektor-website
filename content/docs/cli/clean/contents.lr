@@ -20,4 +20,7 @@ in the Lektor cache is used.
 - `-O, --output-path PATH`: The output path.
 - `-v, --verbose`: Increases the verbosity of the logging.
 - `--yes`: Confirms the cleaning.
+- `-f, --extra-flag TEXT`: Defines an arbitrary flag.  These can be used by
+  plugins to customize the build and deploy process.  More information can be
+  found in the documentation of affected plugins.
 - `--help`: print this help page.

@@ -34,4 +34,7 @@ For more information see the deployment chapter in the documentation.
   authentication of the deployment.
 - `--key TEXT`: The contents of a key file directly a string that should
   be used for authentication of the deployment.
+- `-f, --extra-flag TEXT`: Defines an arbitrary flag.  These can be used by
+  plugins to customize the build and deploy process.  More information can be
+  found in the documentation of affected plugins.
 - `--help`: print this help page.

@@ -25,8 +25,13 @@ HTTP server.
 - `-p, --port INTEGER`: The port to bind to.
 - `-O, --output-path PATH`: The dev server will build into the same folder
   as the build command by default.
+- `--prune / --no-prune`: Controls if old artifacts should be pruned.
+  This is the default.
 - `-v, --verbose`: Increases the verbosity of the logging.
-- `-f, --build-flag TEXT`: Defines an arbitrary build flag.  These can be
-  used by plugins to customize the build process.  More information can be
-  found in the documentation of affected plugins.
+- `-f, --extra-flag TEXT`: Defines an arbitrary flag.  These can be used by
+  plugins to customize the build and deploy process.  More information can be
+  found in the documentation of affected plugins.  This used to be called
+  `--build-flag`, which is deprecated in 3.3 and was removed in 3.4.
+- `--browse`: Opens the site in your web browser once the server is
+  running.
 - `--help`: print this help page.
