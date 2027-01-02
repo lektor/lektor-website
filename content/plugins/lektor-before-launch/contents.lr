@@ -1,0 +1,14 @@
+_model: plugin
+---
+name: lektor-before-launch
+---
+summary: Names what visitors would trip over in the pages you built, each with its source file: links to pages that are not there, a noindex left from testing, localhost addresses, filler words. By <a href="https://launchyay.com">LaunchYay</a>.
+---
+categories: build
+---
+tags:
+
+links
+seo
+check
+after-build-all
