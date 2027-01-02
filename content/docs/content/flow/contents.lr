@@ -74,9 +74,16 @@ not update the reference in the block.
 
 ## Flow Templating
 
-The default behavior of rendering an entire flow is to render the templates
-of the individual blocks one after another.  Sometimes that is not flexible
-enough.  Because of that you can access the blocks individually.  This is
+To display a flow, render the field in the page template. For example, if
+`models/page.ini` defines a flow field named `demo_flow`, put this in
+`templates/page.html` where the blocks should appear:
+
+```html+jinja
+{{ this.demo_flow }}
+```
+
+This renders each block with its own template, in the order set in the
+admin. You can also access the blocks individually. This is
 particularly useful for more complex situations where you either deal with
 nested flows or where you want to wrap the individual blocks somehow.
 
